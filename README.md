@@ -49,10 +49,11 @@ It shows the cooking level, a timer for the cooking session, the kWh and the cos
 
 ## Installation
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Induction Card* and install it.
-If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/induction-card` (type: Dashboard).
+The card is not in the default Marketplace / HACS catalog yet, so add it from its link:
 
-**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/induction-card`, category **Dashboard**, then install *Induction Card*.
+**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace → **Add from link**, paste `https://github.com/airox2001/induction-card` (type: Dashboard), then install *Induction Card*.
+
+**HACS (2026.10 and older):** HACS → ⋮ → **Custom repositories** → `https://github.com/airox2001/induction-card`, category **Dashboard**, then install *Induction Card*.
 
 **Manual:** copy `induction-card.js` to `/config/www/` and add the resource `/local/induction-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -67,8 +68,8 @@ entity: sensor.induction_hob_power
 
 | Option | Default | Meaning |
 |---|---|---|
-| `entity` | required | Power sensor on the hob's line, in W or kW |
-| `energy` | none | Energy total of the same meter, in kWh or Wh. Adds the *Today* tile and makes the session kWh exact |
+| `entity` | required | Power sensor on the hob's line, in W, kW or MW |
+| `energy` | none | Energy total of the same meter, in Wh, kWh or MWh. Adds the *Today* tile and makes the session kWh exact |
 | `price` | none | Price of energy per kWh: a number (`0.25`) or an entity (`input_number`, `sensor`). Adds the cost under the kWh, in € |
 | `current` | none | Current sensor, in A or mA, shown under the timer |
 | `voltage` | none | Voltage sensor, in V, shown under the timer |
@@ -89,8 +90,8 @@ The four thresholds are put in ascending order by the card. An empty or negative
 
 ```yaml
 type: custom:induction-card
-entity: sensor.induction_hob_power       # power, W or kW (required)
-energy: sensor.induction_hob_energy      # energy total, kWh or Wh
+entity: sensor.induction_hob_power       # power, W, kW or MW (required)
+energy: sensor.induction_hob_energy      # energy total, Wh, kWh or MWh
 price: input_number.electricity_price    # or a number, e.g. 0.25
 current: sensor.induction_hob_current    # optional, A or mA
 voltage: sensor.induction_hob_voltage    # optional, V
@@ -134,9 +135,10 @@ max_power: 7400
   Without them the tile is hidden.
 - The session and the last cooking are kept in the browser and rebuilt from the last 12 hours of history
   when the card opens, so phone and computer show the same thing.
+- If the main entity does not exist in Home Assistant (a typo, a renamed entity), the card says **Entity not found: <id>** (*Entità non trovata* in Italian) and recovers by itself when the entity appears.
 - Works with card-mod: the card keeps its styles when it redraws.
 - With "reduce motion" turned on in the system, the animations stop.
-- The fonts (Orbitron, Rajdhani and Righteous) come from Google Fonts. Without internet the card uses the system fonts.
+- The fonts (Orbitron, Rajdhani and Righteous) are embedded in the file: no request to Google Fonts or any other server (see *Fonts*).
 
 ---
 
@@ -154,8 +156,7 @@ in **quattro stili**: futuristico, industriale, sport e retrò.
 - I **kWh e il costo** della cottura e di oggi, e il **picco** con l'orario
 - **Corrente e tensione**, se le aggiungi
 
-**Installazione:** Impostazioni → Marketplace, cerca *Induction Card* e installala.
-Se non c'è ancora, aggiungila da link (**Add from link**) con `https://github.com/airox2001/induction-card` (tipo: Dashboard).
+**Installazione:** la scheda non è ancora nel catalogo, quindi si aggiunge dal suo link: Impostazioni → Marketplace → **Add from link** (aggiungi da link) con `https://github.com/airox2001/induction-card` (tipo: Dashboard), poi installa *Induction Card*.
 Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
 
 **Configurazione:** nella dashboard Aggiungi scheda → Manuale, poi incolla:
@@ -177,6 +178,11 @@ Le scritte sono in italiano; con `lang: en` diventano in inglese. Le altre opzio
 - Un misuratore sulla linea non distingue le zone: il numero di zone accese indica solo il livello complessivo.
 - Le brevi pause a fuoco basso non chiudono la cottura: dopo 3 minuti a zero compare "Finito!".
 
+## Fonts
+
+The card works fully offline: it makes no request to Google Fonts or any other server.
+The Orbitron, Rajdhani and Righteous fonts (latin subset) are embedded in `induction-card.js`. They are licensed under the SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
+
 ## License
 
-MIT
+MIT for the code ([LICENSE](LICENSE)), SIL Open Font License 1.1 for the fonts ([OFL.txt](OFL.txt)).
