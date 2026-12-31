@@ -49,11 +49,10 @@ It shows the cooking level, a timer for the cooking session, the kWh and the cos
 
 ## Installation
 
-The card is not in the default Marketplace / HACS catalog yet, so add it from its link:
+Search for **Induction Card** in HACS / Marketplace and install it:
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace → **Add from link**, paste `https://github.com/airox2001/induction-card` (type: Dashboard), then install *Induction Card*.
-
-**HACS (2026.10 and older):** HACS → ⋮ → **Custom repositories** → `https://github.com/airox2001/induction-card`, category **Dashboard**, then install *Induction Card*.
+- **Home Assistant 2026.11 and newer:** Settings → Marketplace, search for *Induction Card*, install it.
+- **HACS (Home Assistant 2026.10 and older):** HACS → search for *Induction Card*, download it.
 
 **Manual:** copy `induction-card.js` to `/config/www/` and add the resource `/local/induction-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -70,7 +69,7 @@ entity: sensor.induction_hob_power
 |---|---|---|
 | `entity` | required | Power sensor on the hob's line, in W, kW or MW |
 | `energy` | none | Energy total of the same meter, in Wh, kWh or MWh. Adds the *Today* tile and makes the session kWh exact |
-| `price` | none | Price of energy per kWh: a number (`0.25`) or an entity (`input_number`, `sensor`). Adds the cost under the kWh, in € |
+| `price` | none | Price of energy per kWh: a number (`0.25`) or an entity (`input_number`, `sensor`). Adds the cost under the kWh, in the currency set in Home Assistant (Settings → System → General; € if none is set) |
 | `current` | none | Current sensor, in A or mA, shown under the timer |
 | `voltage` | none | Voltage sensor, in V, shown under the timer |
 | `name` | the sensor's name | Name shown on the card. Without it, the sensor's name is used, minus a final "power" |
@@ -135,7 +134,7 @@ max_power: 7400
   Without them the tile is hidden.
 - The session and the last cooking are kept in the browser and rebuilt from the last 12 hours of history
   when the card opens, so phone and computer show the same thing.
-- If the main entity does not exist in Home Assistant (a typo, a renamed entity), the card says **Entity not found: <id>** (*Entità non trovata* in Italian) and recovers by itself when the entity appears.
+- If the main entity does not exist in Home Assistant (a typo, a renamed entity), the card says `Entity not found: <id>` (*Entità non trovata* in Italian) and recovers by itself when the entity appears.
 - Works with card-mod: the card keeps its styles when it redraws.
 - With "reduce motion" turned on in the system, the animations stop.
 - The fonts (Orbitron, Rajdhani and Righteous) are embedded in the file: no request to Google Fonts or any other server (see *Fonts*).
@@ -153,11 +152,11 @@ in **quattro stili**: futuristico, industriale, sport e retrò.
 - Il **livello**: Spento, Mantenimento, Medio, Alto, Boost, più In pausa, Finito! e Non disponibile
 - Un **indicatore della potenza** in W
 - Il **tempo di cottura**: da quando, il conto alla rovescia durante una pausa, la durata a fine cottura, l'ultima cottura a piano spento
-- I **kWh e il costo** della cottura e di oggi, e il **picco** con l'orario
+- I **kWh e il costo** (nella valuta impostata in Home Assistant) della cottura e di oggi, e il **picco** con l'orario
 - **Corrente e tensione**, se le aggiungi
 
-**Installazione:** la scheda non è ancora nel catalogo, quindi si aggiunge dal suo link: Impostazioni → Marketplace → **Add from link** (aggiungi da link) con `https://github.com/airox2001/induction-card` (tipo: Dashboard), poi installa *Induction Card*.
-Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
+**Installazione:** cerca **Induction Card** in HACS / Marketplace e installala
+(Home Assistant 2026.11 e successivi: Impostazioni → Marketplace; Home Assistant 2026.10 e precedenti: HACS → cerca → scarica).
 
 **Configurazione:** nella dashboard Aggiungi scheda → Manuale, poi incolla:
 

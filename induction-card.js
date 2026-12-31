@@ -2,7 +2,7 @@
  * optional current and voltage) for Home Assistant. The meter only measures: the card switches nothing.
  * Levels: off, simmer, medium, high, boost. Cooking sessions survive short 0 W gaps (grace time).
  * Styles: futuristic, industrial, sport, retro. */
-const IHC_VERSION = "1.0.1";
+const IHC_VERSION = "1.0.2";
 // Fonts embedded in the file (no network request): Orbitron (variable, 400-900), Rajdhani 500/700 and Righteous 400, latin subset, woff2 as served by Google Fonts.
 // Orbitron: Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), Reserved Font Name "Orbitron".
 // Rajdhani: Copyright (c) 2014, Indian Type Foundry. Righteous: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI), Reserved Font Name "Righteous".
@@ -55,6 +55,9 @@ const IHC_S = {
 const p2=n=>String(n).padStart(2,'0');
 const f1=n=>+n.toFixed(1);
 const ihEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Cost in the Home Assistant currency (hass.config.currency, ISO 4217 code); EUR when it is missing or not a valid code */
+const ihMoney=(v,cur,en)=>{ const c=typeof cur==='string'&&/^[A-Za-z]{3}$/.test(cur.trim())?cur.trim().toUpperCase():'EUR';
+  try{ return new Intl.NumberFormat(en?'en':'it',{style:'currency',currency:c}).format(v).replace(/[\u00a0\u202f]/g,' '); }catch(e){ return v.toFixed(2)+' '+c; } };
 const ihHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 /* units: energy to kWh (Wh, kWh, MWh), power to W (W, kW, MW) */
 const ihEm=u=>u==='Wh'?1e-3:u==='MWh'?1e3:1,ihWm=u=>u==='kW'?1e3:u==='MW'?1e6:1;
@@ -443,7 +446,7 @@ ${G}
     const set=(i,v)=>{ const e=q(i); if(e&&e.innerHTML!==v) e.innerHTML=v; };
     const dec=(x,d)=>{ const s=x.toFixed(d); return en?s:s.replace('.',','); };
     const kw=x=>x==null?'—':dec(x,x<10?2:1)+'<i>kWh</i>';
-    const eu=x=>pr==null||x==null?'':en?'€'+x.toFixed(2):x.toFixed(2).replace('.',',')+' €';
+    const eu=x=>pr==null||x==null?'':ihEsc(ihMoney(x,this._h&&this._h.config&&this._h.config.currency,en));
     const hm=t=>{ const d=new Date(t); return p2(d.getHours())+':'+p2(d.getMinutes()); };
     const day=t=>{ const d=new Date(t),a=new Date(now); a.setHours(0,0,0,0); return t>=a.getTime()?T.at+' '+hm(t):t>=a.getTime()-864e5?T.yest+' '+hm(t):p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+hm(t); };
     const du=ms=>{ const t=Math.max(0,Math.floor(ms/1e3)),H=Math.floor(t/3600),M=Math.floor(t/60)%60,s=t%60; return H?H+':'+p2(M)+':'+p2(s):M+':'+p2(s); };
